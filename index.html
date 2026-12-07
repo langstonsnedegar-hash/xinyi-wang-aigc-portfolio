@@ -420,6 +420,12 @@ dialog form[method=dialog] button{display:grid;place-items:center;width:2.6rem;h
 #contact .contact-status:empty{min-height:0;margin:.65rem 0}
 #video .work-frame:has(.cover-title) img{mask-image:linear-gradient(#000 50%,#0008)}
 #video .cover-title{z-index:1;overflow-wrap:anywhere}
+#video .work.poster-card .work-frame{aspect-ratio:3/4;container-type:inline-size;background:#101720}
+#video .poster-card .work-frame img{height:100%;object-fit:cover;object-position:var(--poster-position,50%) 42%;mask-image:none}
+#video .poster-card .work-frame::before{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#080911ef);z-index:1}
+#video .poster-card .cover-title{display:grid;gap:.35rem;left:8%;right:8%;bottom:16%;text-align:center;color:var(--poster-accent,#fff2d5);font-family:"Songti SC",SimSun,serif;font-size:clamp(.95rem,10cqw,2.5rem);font-weight:900;text-shadow:0 .1em .35em #030508}
+#video .poster-card .cover-title small{font:650 clamp(.65rem,5cqw,1.05rem)/1.25 var(--label);color:#fff;letter-spacing:.035em}
+#video .poster-card .work-frame::after{z-index:2;right:6%;bottom:4%;width:clamp(1.65rem,12cqw,2.8rem)}
 #viewer.image-only.design-view .design-entry img{width:100%;height:min(72dvh,42rem);max-width:none;max-height:none;margin:0;object-fit:contain;background:#080a0c}
 #viewer.image-only.design-view .design-entry img.zoomed{width:100%;height:auto}
 #viewer.image-only.design-view.longboard-view{border:0;outline:0;box-shadow:none}
@@ -607,6 +613,8 @@ var t="1.3.19";function e(t,e,i){return Math.max(t,Math.min(e,i))}var i=class{is
   const isExhibition = work => work.title.startsWith("展览主视觉｜");
   const gallerySets = new Map(Object.entries(media).map(([key, work]) => [key, [work]]));
   const projectSet = new Map();
+  const hiddenCases = new Set(['TIDE-PRESS','SOFT-CURRENT','NIGHT-FOLD','WILD-STEM','FIELD-NOTE','MORNING-ARC']);
+  const posterAccents = ['#f0dae9','#ffe0a2','#c6f4ef','#e2d8ff'];
   const brandSection = sections.find(section => section.works.some(work => work.title === '品牌电商全案｜KOKI'));
   const newBrands = ['POMPOM','OFFLOOM','MOSSIP','WAXTIDE','RINDRUSH','CLAYDAY'];
   brandSection.works.push(...newBrands.map((name, index) => {
@@ -625,14 +633,12 @@ var t="1.3.19";function e(t,e,i){return Math.max(t,Math.min(e,i))}var i=class{is
     const directory = catalogViews.get(hash);
 
     const grid = el("div","catalog-group");
-    const hiddenCases = new Set(['TIDE-PRESS','SOFT-CURRENT','NIGHT-FOLD','WILD-STEM','FIELD-NOTE','MORNING-ARC']);
-    const conceptCollection = section.works[0]?.title === '原创 IP 形象概览';
+    if (section.works[0]?.title === '原创 IP 形象概览' || section.title === '人像与创意摄影') continue;
     const standardWorks = section.works.filter(work=>!hiddenCases.has(work.title) && !work.longImage && !isExhibition(work));
-    const exhibitionWorks = section.works.filter(isExhibition);
     if (section.id && section.id !== "video") categoryLinks.set("#"+section.id,hash);
     for (const [workIndex, work] of section.works.entries()) {
-      if (hiddenCases.has(work.title) || (conceptCollection && workIndex > 0)) continue;
-      if (!isVideo && isExhibition(work) && work !== exhibitionWorks[0]) continue;
+      if (hiddenCases.has(work.title)) continue;
+      if (!isVideo && isExhibition(work)) continue;
       const key = 'work-' + index + '-' + workIndex;
       const isPlayable = work.project || work.video;
       const card = el('button',isPlayable ? 'work project-trigger' : 'work');
@@ -645,9 +651,9 @@ var t="1.3.19";function e(t,e,i){return Math.max(t,Math.min(e,i))}var i=class{is
         card.setAttribute('aria-label','打开视频项目：'+work.title);
       } else if (!work.pdf) {
         const singleImage = work.longImage || work.qr || work.url;
-        gallerySets.set(key, !isVideo ? (work.longImage ? [work] : isExhibition(work) ? exhibitionWorks : standardWorks).map(item => ({...item, designDetail:true})) : singleImage && !work.images ? [work] : work.images ? work.images.map(image => ({...work,...image})) : section.works);
+        gallerySets.set(key, !isVideo ? (work.longImage ? [work] : standardWorks).map(item => ({...item, designDetail:true})) : singleImage && !work.images ? [work] : work.images ? work.images.map(image => ({...work,...image})) : section.works);
         card.dataset.media = key;
-        card.dataset.index = !isVideo ? (work.longImage ? 0 : (isExhibition(work) ? exhibitionWorks : standardWorks).indexOf(work)) : singleImage || work.images ? 0 : workIndex;
+        card.dataset.index = !isVideo ? (work.longImage ? 0 : standardWorks.indexOf(work)) : singleImage || work.images ? 0 : workIndex;
       }
       if (work.src || work.cover || work.project?.poster) {
         const img = el('img');
@@ -657,15 +663,17 @@ var t="1.3.19";function e(t,e,i){return Math.max(t,Math.min(e,i))}var i=class{is
         img.src = work.project?.cover || work.cover || work.project?.poster || assets[work.src];
         frame.append(img);
       }
-      if (isPlayable && work.title !== '夜色花园') frame.append(el('span','cover-title',work.title));
-      const cardTitle = conceptCollection ? 'IP、字体与插画设计' : work.title;
-      if (conceptCollection) card.setAttribute('aria-label','查看全部 IP、字体与插画设计');
-      card.append(frame,el('strong','',cardTitle));
-      if (conceptCollection || work.caption) card.append(el('small','',conceptCollection ? '查看全部作品' : work.caption));
-      if (!isVideo && isExhibition(work)) {
-        directory.querySelector(".catalog-results").prepend(card);
-        continue;
+      if (isVideo && work.title !== '夜色花园') {
+        const [, series, episode] = work.title.match(/^《(.+?)》\s*(.+)$/) || [];
+        const title = el('span','cover-title',series || work.title);
+        title.setAttribute('aria-hidden','true');
+        if (episode) title.append(el('small','',episode));
+        card.classList.add('poster-card');
+        frame.style.setProperty('--poster-accent',posterAccents[(index + workIndex) % posterAccents.length]);
+        frame.append(title);
       }
+      card.append(frame,el('strong','',work.title));
+      if (work.caption) card.append(el('small','',work.caption));
       if (work.url) {
         const wrapper = el('div', section.id === 'app-launch' ? 'app-launch-feature' : '');
         const link = el('a','app-link','打开拼好');
