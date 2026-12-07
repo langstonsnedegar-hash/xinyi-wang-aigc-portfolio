@@ -422,7 +422,11 @@ dialog form[method=dialog] button{display:grid;place-items:center;width:2.6rem;h
 #video .cover-title{z-index:1;overflow-wrap:anywhere}
 #viewer.image-only.design-view .design-entry img{width:100%;height:min(72dvh,42rem);max-width:none;max-height:none;margin:0;object-fit:contain;background:#080a0c}
 #viewer.image-only.design-view .design-entry img.zoomed{width:100%;height:auto}
-#viewer.image-only.design-view.longboard-view .viewer-media{width:100%;background:transparent}
+#viewer.image-only.design-view.longboard-view{border:0;outline:0;box-shadow:none}
+#viewer.image-only.design-view.longboard-view .viewer-media{width:100%;background:transparent;border:0;scrollbar-width:none;scrollbar-gutter:auto}
+#viewer.image-only.design-view.longboard-view .viewer-media::-webkit-scrollbar{display:none}
+#viewer.image-only.design-view.longboard-view .design-entry:has(.trim-top){padding-top:0}
+#viewer.image-only.design-view.longboard-view .design-entry img.trim-top{margin-top:-4px}
 #viewer.image-only.design-view.longboard-view .design-entry img{display:block;width:100%;height:auto;background:transparent;cursor:auto}
 {grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr}
  .work{align-content:start}
@@ -923,6 +927,7 @@ var t="1.3.19";function e(t,e,i){return Math.max(t,Math.min(e,i))}var i=class{is
           const img = el('img',item.longImage ? (item.productCase ? 'is-long case-art' : 'is-long ecommerce-art') : 'design-art');
           img.alt = ref.alt || ref.title;
           img.src = ref.longImage || assets[ref.src] || ref.url;
+          if (ref.longImage && /\/(koki|the-salt)-long\.jpg(?:\?|$)/.test(ref.longImage)) img.classList.add('trim-top');
           if (!item.longImage) img.addEventListener('click', () => img.classList.toggle('zoomed'));
           entry.append(img);
         }
