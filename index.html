@@ -422,6 +422,8 @@ dialog form[method=dialog] button{display:grid;place-items:center;width:2.6rem;h
 #video .cover-title{z-index:1;overflow-wrap:anywhere}
 #viewer.image-only.design-view .design-entry img{width:100%;height:min(72dvh,42rem);max-width:none;max-height:none;margin:0;object-fit:contain;background:#080a0c}
 #viewer.image-only.design-view .design-entry img.zoomed{width:100%;height:auto}
+#viewer.image-only.design-view.longboard-view .viewer-media{width:100%;background:transparent}
+#viewer.image-only.design-view.longboard-view .design-entry img{display:block;width:100%;height:auto;background:transparent;cursor:auto}
 {grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr}
  .work{align-content:start}
  .work-frame{aspect-ratio:4/3}
@@ -601,6 +603,17 @@ var t="1.3.19";function e(t,e,i){return Math.max(t,Math.min(e,i))}var i=class{is
   const isExhibition = work => work.title.startsWith("展览主视觉｜");
   const gallerySets = new Map(Object.entries(media).map(([key, work]) => [key, [work]]));
   const projectSet = new Map();
+  const brandSection = sections.find(section => section.works.some(work => work.title === '品牌电商全案｜KOKI'));
+  const newBrands = ['POMPOM','OFFLOOM','MOSSIP','WAXTIDE','RINDRUSH','CLAYDAY'];
+  brandSection.works.push(...newBrands.map((name, index) => {
+    const file = 'media/0' + (index + 1) + '-' + name.toLowerCase();
+    return {
+      title: '品牌视觉全案｜' + name,
+      caption: '向下滚动查看完整设计',
+      cover: file + '-cover.jpg',
+      longImage: file + '.jpg'
+    };
+  }));
   for (const [index, section] of sections.entries()) {
     if (section.id === 'app-launch') continue;
     const isVideo = section.works.some(work=>work.project || work.video || work.qr);
@@ -632,7 +645,7 @@ var t="1.3.19";function e(t,e,i){return Math.max(t,Math.min(e,i))}var i=class{is
         card.dataset.media = key;
         card.dataset.index = !isVideo ? (work.longImage ? 0 : (isExhibition(work) ? exhibitionWorks : standardWorks).indexOf(work)) : singleImage || work.images ? 0 : workIndex;
       }
-      if (work.src || work.project?.poster) {
+      if (work.src || work.cover || work.project?.poster) {
         const img = el('img');
         img.alt = '';
         img.loading = 'lazy';
@@ -890,6 +903,7 @@ var t="1.3.19";function e(t,e,i){return Math.max(t,Math.min(e,i))}var i=class{is
     dialog.classList.toggle('image-only', !work.video);
     dialog.classList.toggle('asset-view', !!work.assetItem);
     dialog.classList.toggle('design-view', !!work.designDetail);
+    dialog.classList.toggle('longboard-view', !!work.designDetail && !!work.longImage);
     dialog.querySelector('h2').textContent = work.alt || work.title;
     const caption = dialog.querySelector('.viewer-caption');
     caption.textContent = work.caption || '';
@@ -909,7 +923,7 @@ var t="1.3.19";function e(t,e,i){return Math.max(t,Math.min(e,i))}var i=class{is
           const img = el('img',item.longImage ? (item.productCase ? 'is-long case-art' : 'is-long ecommerce-art') : 'design-art');
           img.alt = ref.alt || ref.title;
           img.src = ref.longImage || assets[ref.src] || ref.url;
-          img.addEventListener('click', () => img.classList.toggle('zoomed'));
+          if (!item.longImage) img.addEventListener('click', () => img.classList.toggle('zoomed'));
           entry.append(img);
         }
         stack.append(entry);
