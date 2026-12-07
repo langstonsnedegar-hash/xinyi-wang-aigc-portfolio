@@ -448,13 +448,33 @@ dialog form[method=dialog] button{display:grid;place-items:center;width:2.6rem;h
 #project-viewer .asset-boards .project-asset span{display:block;min-height:0;padding:0;text-align:left}
 #project-viewer .asset-boards .project-asset:focus-visible{outline:2px solid var(--signal);outline-offset:4px}
 @media(max-width:650px){#project-viewer .asset-boards{grid-template-columns:repeat(2,minmax(0,1fr))}}
-#project-viewer .project-player video.portrait-video,#viewer .viewer-media video.portrait-video{width:min(100%,calc(min(70dvh,94dvh - 11rem) * var(--video-ratio)))}
-#project-viewer:has(video.portrait-video) .editorial-intro,#viewer:has(video.portrait-video) .editorial-intro{padding-block:2.5rem .8rem}
-@media(orientation:portrait){
-  #project-viewer .project-player video,#viewer .viewer-media video{width:min(100%,calc(min(70dvh,94dvh - 11rem) * var(--video-ratio,1.777778)))}
-  #project-viewer .editorial-intro,#viewer:has(video) .editorial-intro{padding-block:2.5rem .8rem}
-  #project-viewer .editorial-intro p,#viewer:has(video) .editorial-intro p{margin-top:.3rem}
+#project-viewer,
+#viewer:has(.project-player){
+  --player-dialog-height:96dvh;
+  width:98vw;
+  height:var(--player-dialog-height);
+  max-height:var(--player-dialog-height);
 }
+#project-viewer .project-content,
+#viewer:has(.project-player) .viewer-media{
+  --player-inset:clamp(.5rem,1.5dvh,1rem);
+  padding:var(--player-inset) clamp(.5rem,3vw,2.5rem) 0;
+}
+#viewer:has(.project-player) .viewer-media{background:transparent;overflow:visible}
+#viewer:has(.project-player) .viewer-nav{position:static}
+#viewer .viewer-nav[hidden]{display:none}
+#project-viewer .project-player video,
+#viewer .viewer-media .project-player video{
+  --video-height:calc(var(--player-dialog-height) - 2px - var(--player-inset) - .5rem);
+  width:min(100%,calc(var(--video-height) * var(--video-ratio,1.777778)));
+  height:auto;
+  max-height:var(--video-height);
+  aspect-ratio:var(--video-ratio,16/9);
+  object-fit:contain;
+}
+#project-viewer .project-player video:fullscreen,
+#viewer .viewer-media .project-player video:fullscreen{width:100%;height:100%;max-height:none}
+#project-viewer .editorial-intro,
 </style>
 </head>
 <body id="home">
@@ -709,6 +729,8 @@ var t="1.3.19";function e(t,e,i){return Math.max(t,Math.min(e,i))}var i=class{is
   const dialog = document.querySelector('#viewer');
   const projectDialog = document.querySelector('#project-viewer');
   const projectContent = projectDialog.querySelector('.project-content');
+  const projectIntro = projectDialog.querySelector('.editorial-intro');
+  const viewerIntro = dialog.querySelector('.editorial-intro');
   const stage = dialog.querySelector('.viewer-media');
   const pages = dialog.querySelector('.viewer-nav');
   const pageNumber = pages.querySelector('span');
@@ -721,7 +743,7 @@ var t="1.3.19";function e(t,e,i){return Math.max(t,Math.min(e,i))}var i=class{is
     dialogOrigins.set(surface,origin);
     surface.showModal();
     surface.scrollTop = 0;
-    surface.querySelector('form button').focus();
+    (surface.querySelector('.project-player video') || surface.querySelector('form button')).focus({preventScroll:true});
   }
 
   for (const surface of [aboutDialog,catalogDialog,contactDialog,projectDialog,dialog]) {
@@ -864,7 +886,6 @@ var t="1.3.19";function e(t,e,i){return Math.max(t,Math.min(e,i))}var i=class{is
     video.addEventListener("loadedmetadata", () => {
       if (!video.videoWidth || !video.videoHeight) return;
       video.style.setProperty("--video-ratio", video.videoWidth / video.videoHeight);
-      video.classList.toggle("portrait-video", video.videoHeight > video.videoWidth);
     });
     video.tabIndex = 0;
     video.addEventListener("keydown", event => {
@@ -882,11 +903,13 @@ var t="1.3.19";function e(t,e,i){return Math.max(t,Math.min(e,i))}var i=class{is
   }
 
   function showProject(project) {
-    projectDialog.querySelector("h2").textContent = project.title;
-    projectDialog.querySelector(".project-genre").textContent = project.category+" / "+project.genre;
-    projectDialog.querySelector(".project-summary").textContent = project.summary;
+    projectIntro.querySelector("h2").textContent = project.title;
+    projectIntro.querySelector(".project-genre").textContent = project.category+" / "+project.genre;
+    projectIntro.querySelector(".project-summary").textContent = project.summary;
     projectContent.querySelector(".project-player")?.dispose?.();
-    projectContent.replaceChildren(inlinePlayer(project.video,project.cover || project.poster,project.title));
+    projectContent.replaceChildren(
+      inlinePlayer(project.video,project.cover || project.poster,project.title), projectIntro
+    );
     const sheets = project.people.filter(item=>item.characterSheet).map(item=>[item]);
     const portraits = project.people.filter(item=>!item.characterSheet);
     const people = sheets.length ? sheets : groupedAssets(portraits,4);
@@ -914,7 +937,9 @@ var t="1.3.19";function e(t,e,i){return Math.max(t,Math.min(e,i))}var i=class{is
     dialog.classList.toggle('asset-view', !!work.assetItem);
     dialog.classList.toggle('design-view', !!work.designDetail);
     dialog.classList.toggle('longboard-view', !!work.designDetail && !!work.longImage);
-    dialog.querySelector('h2').textContent = work.alt || work.title;
+    if (work.video) stage.after(viewerIntro);
+    else stage.before(viewerIntro);
+    viewerIntro.querySelector('h2').textContent = work.alt || work.title;
     const caption = dialog.querySelector('.viewer-caption');
     caption.textContent = work.caption || '';
     pages.hidden = activeSet.length < 2 || !!work.designDetail;
@@ -1001,18 +1026,22 @@ var t="1.3.19";function e(t,e,i){return Math.max(t,Math.min(e,i))}var i=class{is
     if (projectCard) {
       showProject(projectSet.get(projectCard.dataset.project));
       openDialog(projectDialog,projectCard);
+      projectContent.querySelector('video').play().catch(()=>{});
       return;
     }
     const card = event.target.closest('[data-media]');
     if (!card) return;
     const key = card.dataset.media;
     openGallery(gallerySets.get(key),Number(card.dataset.index || 0),card);
+    stage.querySelector('video')?.play().catch(()=>{});
   });
   projectDialog.addEventListener('close', () => {
+    if (projectDialog.open) return;
     projectContent.querySelector('.project-player')?.dispose?.();
     projectContent.replaceChildren();
   });
   dialog.addEventListener('close', () => {
+    if (dialog.open) return;
     stage.querySelector(".project-player")?.dispose?.();
     stage.replaceChildren();
   });
