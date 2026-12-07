@@ -617,15 +617,19 @@ var t="1.3.19";function e(t,e,i){return Math.max(t,Math.min(e,i))}var i=class{is
   const posterAccents = ['#f0dae9','#ffe0a2','#c6f4ef','#e2d8ff'];
   const brandSection = sections.find(section => section.works.some(work => work.title === '品牌电商全案｜KOKI'));
   const newBrands = ['POMPOM','OFFLOOM','MOSSIP','WAXTIDE','RINDRUSH','CLAYDAY'];
-  brandSection.works.push(...newBrands.map((name, index) => {
-    const file = 'media/0' + (index + 1) + '-' + name.toLowerCase();
-    return {
-      title: '品牌视觉全案｜' + name,
-      caption: '向下滚动查看完整设计',
-      cover: file + '-cover.jpg',
-      longImage: file + '.jpg'
-    };
-  }));
+  const brandLongboards = [
+    ...newBrands.map((name, index) => [name, '0' + (index + 1) + '-' + name.toLowerCase()]),
+    ['沸巷','brand-feixiang'],
+    ['青辙','brand-qingzhe'],
+    ['柠汀','brand-ningting'],
+    ['频屿','brand-pinyu']
+  ];
+  brandSection.works.push(...brandLongboards.map(([name, file]) => ({
+    title: '品牌视觉全案｜' + name,
+    caption: '向下滚动查看完整设计',
+    cover: 'media/' + file + '-cover.jpg',
+    longImage: 'media/' + file + '.jpg'
+  })));
   for (const [index, section] of sections.entries()) {
     if (section.id === 'app-launch') continue;
     const isVideo = section.works.some(work=>work.project || work.video || work.qr);
