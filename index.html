@@ -448,6 +448,13 @@ dialog form[method=dialog] button{display:grid;place-items:center;width:2.6rem;h
 #project-viewer .asset-boards .project-asset span{display:block;min-height:0;padding:0;text-align:left}
 #project-viewer .asset-boards .project-asset:focus-visible{outline:2px solid var(--signal);outline-offset:4px}
 @media(max-width:650px){#project-viewer .asset-boards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#project-viewer .project-player video.portrait-video,#viewer .viewer-media video.portrait-video{width:min(100%,calc(min(70dvh,94dvh - 11rem) * var(--video-ratio)))}
+#project-viewer:has(video.portrait-video) .editorial-intro,#viewer:has(video.portrait-video) .editorial-intro{padding-block:2.5rem .8rem}
+@media(orientation:portrait){
+  #project-viewer .project-player video,#viewer .viewer-media video{width:min(100%,calc(min(70dvh,94dvh - 11rem) * var(--video-ratio,1.777778)))}
+  #project-viewer .editorial-intro,#viewer:has(video) .editorial-intro{padding-block:2.5rem .8rem}
+  #project-viewer .editorial-intro p,#viewer:has(video) .editorial-intro p{margin-top:.3rem}
+}
 </style>
 </head>
 <body id="home">
@@ -854,6 +861,11 @@ var t="1.3.19";function e(t,e,i){return Math.max(t,Math.min(e,i))}var i=class{is
         video.currentTime = pendingTime;
       }).finally(()=>loading.remove());
     }
+    video.addEventListener("loadedmetadata", () => {
+      if (!video.videoWidth || !video.videoHeight) return;
+      video.style.setProperty("--video-ratio", video.videoWidth / video.videoHeight);
+      video.classList.toggle("portrait-video", video.videoHeight > video.videoWidth);
+    });
     video.tabIndex = 0;
     video.addEventListener("keydown", event => {
       if (!["ArrowLeft", "ArrowRight"].includes(event.key) ||
