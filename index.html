@@ -421,11 +421,11 @@ dialog form[method=dialog] button{display:grid;place-items:center;width:2.6rem;h
 #contact .contact-list{width:min(100%,37.5rem);margin-inline:auto}
 #video .work-frame:has(.cover-title) img{mask-image:linear-gradient(#000 50%,#0008)}
 #video .cover-title{z-index:1;overflow-wrap:anywhere}
-#video .work.poster-card .work-frame{aspect-ratio:3/4;container-type:inline-size;background:#101720}
+#video .work.poster-card .work-frame{aspect-ratio:16/9;container-type:inline-size;background:#101720}
 #video .poster-card .work-frame img{height:100%;object-fit:cover;object-position:var(--poster-position,50%) 42%;mask-image:none}
 #video .poster-card .work-frame::before{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#080911ef);z-index:1}
-#video .poster-card .cover-title{display:grid;gap:.35rem;left:8%;right:8%;bottom:16%;text-align:center;color:var(--poster-accent,#fff2d5);font-family:"Songti SC",SimSun,serif;font-size:clamp(.95rem,10cqw,2.5rem);font-weight:900;text-shadow:0 .1em .35em #030508}
-#video .poster-card .cover-title small{font:650 clamp(.65rem,5cqw,1.05rem)/1.25 var(--label);color:#fff;letter-spacing:.035em}
+#video .poster-card .cover-title{display:grid;gap:.2rem;left:8%;right:16%;bottom:9%;text-align:center;color:var(--poster-accent,#fff2d5);font-family:"Songti SC",SimSun,serif;font-size:clamp(.8rem,6cqw,1.7rem);font-weight:900;text-shadow:0 .1em .35em #030508}
+#video .poster-card .cover-title small{font:650 clamp(.62rem,3.6cqw,.95rem)/1.25 var(--label);color:#fff;letter-spacing:.035em}
 #video .poster-card .work-frame::after{z-index:2;right:6%;bottom:4%;width:clamp(1.65rem,12cqw,2.8rem)}
 #viewer.image-only.design-view .design-entry img{width:100%;height:min(72dvh,42rem);max-width:none;max-height:none;margin:0;object-fit:contain;background:#080a0c}
 #viewer.image-only.design-view .design-entry img.zoomed{width:100%;height:auto}
@@ -641,6 +641,7 @@ var t="1.3.19";function e(t,e,i){return Math.max(t,Math.min(e,i))}var i=class{is
     const standardWorks = section.works.filter(work=>!hiddenCases.has(work.title) && !work.longImage && !isExhibition(work));
     if (section.id && section.id !== "video") categoryLinks.set("#"+section.id,hash);
     for (const [workIndex, work] of section.works.entries()) {
+      if (work.title === '贵州茅台｜飞天入梦，诗酒千年') continue;
       if (hiddenCases.has(work.title)) continue;
       if (!isVideo && isExhibition(work)) continue;
       const key = 'work-' + index + '-' + workIndex;
