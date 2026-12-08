@@ -654,6 +654,19 @@ var t="1.3.19";function e(t,e,i){return Math.max(t,Math.min(e,i))}var i=class{is
     cover: 'media/' + file + '-cover.jpg',
     longImage: 'media/' + file + '.jpg'
   })));
+  for (const [name, group, count] of [['Zaure',3,10], ['Praline',5,12]]) {
+    const file = 'media/brand-dec08-' + group;
+    const images = Array.from({length:count}, (_, index) => ({
+      longImage: file + '-' + (index + 1) + '.jpg'
+    }));
+    brandSection.works.push({
+      title: '品牌视觉全案｜' + name,
+      caption: '向下滚动查看完整设计',
+      cover: file + '-cover.jpg',
+      longImage: images[0].longImage,
+      images
+    });
+  }
   for (const [index, section] of sections.entries()) {
     if (section.id === 'app-launch') continue;
     const isVideo = section.works.some(work=>work.project || work.video || work.qr);
@@ -951,7 +964,7 @@ var t="1.3.19";function e(t,e,i){return Math.max(t,Math.min(e,i))}var i=class{is
       for (const item of activeSet) {
         const entry = el('section','design-entry');
         offsets.push(entry);
-        const images = item.longImage ? [item] : item.images?.map(ref => ({...item,...ref})) || [item];
+        const images = item.images?.map(ref => ({...item,...ref})) || [item];
         for (const ref of images) {
           const img = el('img',item.longImage ? (item.productCase ? 'is-long case-art' : 'is-long ecommerce-art') : 'design-art');
           img.alt = ref.alt || ref.title;
