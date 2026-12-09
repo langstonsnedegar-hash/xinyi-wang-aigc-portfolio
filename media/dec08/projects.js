@@ -6,7 +6,7 @@ window.dec08PortfolioWorks = [
       "genre": "年代奇幻",
       "summary": "红砖家属院里，绿衣姑娘从一场坠落后醒来，试着弄清眼前人的身份和自己的处境。",
       "category": "AI 剧集",
-      "video": "./media/dec08/8/video.mp4",
+      "video": "./media/dec08/8/video.mp4?v=hd-20261209",
       "poster": "./media/dec08/8/cover.jpg",
       "cover": "./media/dec08/8/cover.jpg",
       "people": [
@@ -57,7 +57,7 @@ window.dec08PortfolioWorks = [
       "genre": "年代短剧",
       "summary": "院里议论纷纷，灰衣厂长把受伤的姑娘抱去卫生所，一名女子随后赶来问话。",
       "category": "AI 剧集",
-      "video": "./media/dec08/9/video.mp4",
+      "video": "./media/dec08/9/video.mp4?v=hd-20261209",
       "poster": "./media/dec08/9/cover.jpg",
       "cover": "./media/dec08/9/cover.jpg",
       "people": [
@@ -372,7 +372,7 @@ window.dec08PortfolioWorks = [
       "genre": "都市情感",
       "summary": "姜栀现身会所包厢，当面质问陆总与红衣女子。经理拿着平板回来，意外把话题带到新一轮选择。",
       "category": "AI 剧集",
-      "video": "./media/dec08/14/video.mp4",
+      "video": "./media/dec08/14/video.mp4?v=hd-20261209",
       "poster": "./media/dec08/14/cover.jpg",
       "cover": "./media/dec08/14/cover.jpg",
       "people": [
@@ -433,7 +433,7 @@ window.dec08PortfolioWorks = [
       "genre": "都市情感",
       "summary": "姜栀在会所走廊与陆总分开，一位熟人重提旧事，她在回程车里想起了婚姻的开端。",
       "category": "AI 剧集",
-      "video": "./media/dec08/15/video.mp4",
+      "video": "./media/dec08/15/video.mp4?v=hd-20261209",
       "poster": "./media/dec08/15/cover.jpg",
       "cover": "./media/dec08/15/cover.jpg",
       "people": [
@@ -504,7 +504,7 @@ window.dec08PortfolioWorks = [
       "genre": "都市悬疑",
       "summary": "宋黎夜里返城，随舅舅进入会所贵宾室，在梁先生身边一次意外失去平衡后，话题转到牌局。",
       "category": "AI 剧集",
-      "video": "./media/dec08/16/video.mp4",
+      "video": "./media/dec08/16/video.mp4?v=hd-20261209",
       "poster": "./media/dec08/16/cover.jpg",
       "cover": "./media/dec08/16/cover.jpg",
       "people": [
@@ -565,7 +565,7 @@ window.dec08PortfolioWorks = [
       "genre": "都市悬疑",
       "summary": "宋黎亮出四条，梁先生却留下两张盖着的底牌。散场后，她才明白这局牌为何赢得顺利。",
       "category": "AI 剧集",
-      "video": "./media/dec08/17/video.mp4",
+      "video": "./media/dec08/17/video.mp4?v=hd-20261209",
       "poster": "./media/dec08/17/cover.jpg",
       "cover": "./media/dec08/17/cover.jpg",
       "people": [
