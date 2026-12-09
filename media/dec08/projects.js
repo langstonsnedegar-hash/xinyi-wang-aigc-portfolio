@@ -6,7 +6,7 @@ window.dec08PortfolioWorks = [
       "genre": "年代奇幻",
       "summary": "红砖家属院里，绿衣姑娘从一场坠落后醒来，试着弄清眼前人的身份和自己的处境。",
       "category": "AI 剧集",
-      "video": "./media/dec08/8/video.mp4?v=hd-20261209",
+      "video": "./media/dec08/8/video.mp4?v=dec09-final",
       "poster": "./media/dec08/8/cover.jpg",
       "cover": "./media/dec08/8/cover.jpg",
       "people": [
@@ -57,7 +57,7 @@ window.dec08PortfolioWorks = [
       "genre": "年代短剧",
       "summary": "院里议论纷纷，灰衣厂长把受伤的姑娘抱去卫生所，一名女子随后赶来问话。",
       "category": "AI 剧集",
-      "video": "./media/dec08/9/video.mp4?v=hd-20261209",
+      "video": "./media/dec08/9/video.mp4?v=dec09-final",
       "poster": "./media/dec08/9/cover.jpg",
       "cover": "./media/dec08/9/cover.jpg",
       "people": [
